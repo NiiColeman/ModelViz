@@ -25,6 +25,9 @@ import ModelStats from './components/ModelStats';
 import axios from 'axios';
 import './App.css';
 
+// API base URL - uses environment variable in production, falls back to proxy in development
+const API_URL = process.env.REACT_APP_API_URL || '';
+
 const darkTheme = createTheme({
   palette: {
     mode: 'dark',
@@ -49,7 +52,7 @@ function App() {
 
   useEffect(() => {
     // Fetch available models on mount
-    axios.get('/models/list')
+    axios.get(`${API_URL}/models/list`)
       .then(response => {
         setAvailableModels(response.data);
       })
@@ -61,7 +64,7 @@ function App() {
   const handleModelSelect = async (modelType, modelName) => {
     setLoading(true);
     try {
-      const response = await axios.get(`/models/builtin/${modelType}?model_name=${modelName}`);
+      const response = await axios.get(`${API_URL}/models/builtin/${modelType}?model_name=${modelName}`);
       setModelData(response.data);
       setSelectedLayer(null);
     } catch (error) {
